@@ -1,0 +1,1 @@
+Backend integration checklist: Atlas connection; duplicate registration; login; bearer-token protection; owner isolation for dataset/history read/delete; upload size/type limits; AI service timeout handling.

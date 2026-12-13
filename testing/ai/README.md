@@ -1,0 +1,1 @@
+AI test checklist: deterministic aggregate, grouping/ranking, filter operators, trend date parsing, unknown-column rejection, malformed provider output, provider timeout and rate-limit handling.

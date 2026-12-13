@@ -1,0 +1,1 @@
+Atlas checks: connection uses only MONGODB_URI; least privilege; indexes created; user A cannot read/delete user B datasets or history; M0 storage limits monitored.

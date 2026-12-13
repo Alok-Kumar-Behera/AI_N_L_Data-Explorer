@@ -1,0 +1,1 @@
+Frontend smoke-test checklist: register/login; upload CSV and XLSX; select dataset; run aggregate/group/rank/trend; inspect chart and result table; verify mobile layout; confirm unauthorized routes redirect.
