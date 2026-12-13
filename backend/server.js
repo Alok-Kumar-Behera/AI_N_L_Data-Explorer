@@ -27,4 +27,18 @@ app.use("/api/farewell", farewellRoutes);
 app.use(notFound); app.use(errorHandler);
 
 const port = process.env.PORT || 5000;
-connectDB().then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch(err => { console.error("Database connection failed:", err.message); process.exit(1); });
+
+connectDB()
+  .then(() => {
+    if (!process.env.VERCEL) {
+      app.listen(port, () => {
+        console.log(`API listening on ${port}`);
+      });
+    }
+  })
+  .catch(err => {
+    console.error("Database connection failed:", err.message);
+    process.exit(1);
+  });
+
+export default app;
