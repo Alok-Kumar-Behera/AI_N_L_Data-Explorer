@@ -28,7 +28,7 @@ class GeminiPlanner(Planner):
           f"Columns: {json.dumps(columns)}\\nQuestion: {question}")
   def call():
    return self.client.models.generate_content(
-    model=os.getenv("GEMINI_MODEL","gemini-2.5-flash"),
+    model=os.getenv("GEMINI_MODEL","gemini-3.5-flash-lite"),
     contents=prompt,
     config=types.GenerateContentConfig(response_mime_type="application/json", response_schema=SCHEMA, temperature=0.1)
    )
