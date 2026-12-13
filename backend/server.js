@@ -1,4 +1,3 @@
-
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -14,6 +13,9 @@ import { auth } from "./middleware/auth.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
 
 const app = express();
+
+// Trust Vercel proxy
+app.set("trust proxy", 1);
 
 app.disable("x-powered-by");
 app.use(helmet());
@@ -44,12 +46,11 @@ const corsOptions = {
 
 // Apply CORS before API routes
 app.use(cors(corsOptions));
-app.options(/.*/, cors(corsOptions));
 
 // Request body parsing
 app.use(express.json({ limit: "1mb" }));
 
-// Rate limiting
+// General API rate limiter
 app.use(
   "/api",
   rateLimit({
@@ -60,6 +61,7 @@ app.use(
   })
 );
 
+// Authentication rate limiter
 app.use(
   "/api/auth",
   rateLimit({
@@ -75,7 +77,7 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok" });
 });
 
-// Connect to MongoDB before database-dependent routes
+// Database connection handling
 let dbConnectionPromise;
 
 async function ensureDB(req, res, next) {
@@ -90,7 +92,7 @@ async function ensureDB(req, res, next) {
     await dbConnectionPromise;
     next();
   } catch (error) {
-    console.error("Database connection failed:", error.message);
+    console.error("Database connection failed:", error);
 
     res.status(503).json({
       error: "Database connection unavailable"
